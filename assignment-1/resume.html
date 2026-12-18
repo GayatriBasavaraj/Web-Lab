@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — Gayatri Basavaraj</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="resume">
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">GB</span>
+        <span>Gayatri Basavaraj</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-nav="home">Home</a></li>
+        <li><a href="resume.html" class="nav-link" data-nav="resume">Resume</a></li>
+        <li><a href="skills.html" class="nav-link" data-nav="skills">Skills</a></li>
+        <li><a href="biodata.html" class="nav-link" data-nav="biodata">Bio-data</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button type="button" id="cmd-trigger" class="cmd-trigger" aria-label="Open Command Palette (Ctrl+K)">
+          <span class="cmd-label">Search</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html" class="nav-link" data-nav="home">Home</a></li>
+        <li><a href="resume.html" class="nav-link" data-nav="resume">Resume</a></li>
+        <li><a href="skills.html" class="nav-link" data-nav="skills">Skills</a></li>
+        <li><a href="biodata.html" class="nav-link" data-nav="biodata">Bio-data</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Resume Header -->
+      <section class="card resume-section" data-category="summary" data-roles="fullstack database programming">
+        <div class="page-header" style="margin-bottom: 0;">
+          <div class="section-eyebrow">Curriculum Vitae</div>
+          <h1 class="page-title">Gayatri Basavaraj</h1>
+          <p class="page-subtitle">B.E. Computer Science and Engineering Student &bull; Bangalore Institute of Technology (BIT), Bengaluru</p>
+          <div class="tag-cloud" style="margin-top: 1rem;">
+            <span class="badge">Bengaluru, Karnataka</span>
+            <span class="badge">+91 968673210</span>
+            <span class="badge">gayatritakkalaki137@email.com</span>
+            <a href="https://github.com/GayatriBasavaraj" target="_blank" rel="noopener noreferrer" class="badge badge-accent">GitHub</a>
+            <a href="https://www.linkedin.com/in/gayatri-takkalaki/" target="_blank" rel="noopener noreferrer" class="badge badge-accent">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resume Action Bar & Live Search -->
+      <section class="card resume-toolbar" aria-label="Resume Controls">
+        <div class="toolbar-row">
+          <div class="toolbar-group">
+            <button type="button" id="print-resume-btn" class="btn btn-primary btn-sm">Print / Save as PDF</button>
+            <button type="button" id="expand-all-btn" class="btn btn-secondary btn-sm">Expand All</button>
+            <button type="button" id="collapse-all-btn" class="btn btn-secondary btn-sm">Collapse All</button>
+          </div>
+
+          <div class="pill-group" role="group" aria-label="Role Focus Filter">
+            <button type="button" class="filter-pill active" data-role-focus="all">All Roles</button>
+            <button type="button" class="filter-pill" data-role-focus="fullstack">Full-Stack Development</button>
+            <button type="button" class="filter-pill" data-role-focus="database">Database &amp; Backend</button>
+            <button type="button" class="filter-pill" data-role-focus="programming">Programming &amp; Core CS</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <label for="resume-search" class="sr-only">Search resume</label>
+            <input type="text" id="resume-search" class="search-input" placeholder="Search projects, skills, education, or certifications...">
+          </div>
+
+          <div class="toolbar-group">
+            <label for="resume-category-filter" class="sr-only">Filter by section category</label>
+            <select id="resume-category-filter" class="search-input" style="width: auto; padding-left: 0.85rem;">
+              <option value="all">All Sections</option>
+              <option value="summary">Career Objective</option>
+              <option value="education">Education</option>
+              <option value="skills">Technical Skills</option>
+              <option value="projects">Projects</option>
+              <option value="certifications">Certifications</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Career Objective -->
+      <section class="card resume-section" data-category="summary" data-roles="fullstack database programming">
+        <button type="button" class="accordion-header" aria-expanded="true">
+          <span class="accordion-title">Career Objective</span>
+          <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-body">
+          <p>
+            Motivated Computer Science and Engineering student with an interest in programming, software development,
+            databases, and problem solving. Seeking an opportunity to apply my technical skills, gain practical experience,
+            and contribute to real-world software development projects.
+          </p>
+        </div>
+      </section>
+
+      <!-- Education Timeline -->
+      <section id="education" class="card resume-section" data-category="education" data-roles="fullstack database programming">
+        <button type="button" class="accordion-header" aria-expanded="true">
+          <span class="accordion-title">Education</span>
+          <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="timeline">
+            <article class="timeline-item resume-item" data-roles="fullstack database programming">
+              <div class="timeline-top">
+                <div>
+                  <h3>B.E. Computer Science and Engineering</h3>
+                  <p class="timeline-institution">Bangalore Institute of Technology (BIT), Bengaluru</p>
+                </div>
+                <div class="toolbar-group">
+                  <span class="badge badge-accent">Expected Graduation: 2028</span>
+                  <span class="badge">CGPA: 7.03/10</span>
+                </div>
+              </div>
+              <button type="button" class="timeline-details-toggle">View Coursework &amp; Details</button>
+              <div class="timeline-details">
+                <p><strong>Core Focus:</strong> Data Structures and Algorithms (DSA), Database Management Systems (DBMS), Programming (Python, Java), and Web Development.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item resume-item" data-roles="fullstack database programming">
+              <div class="timeline-top">
+                <div>
+                  <h3>Diploma in Computer Science and Engineering</h3>
+                  <p class="timeline-institution">Government Polytechnic Kalaburagi</p>
+                </div>
+                <div class="toolbar-group">
+                  <span class="badge badge-accent">Completed: 2025</span>
+                  <span class="badge">CGPA: 8.88</span>
+                </div>
+              </div>
+              <button type="button" class="timeline-details-toggle">View Coursework &amp; Details</button>
+              <div class="timeline-details">
+                <p><strong>Academic Foundation:</strong> Computer Science fundamentals, programming, relational databases, and software project development.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item resume-item" data-roles="programming">
+              <div class="timeline-top">
+                <div>
+                  <h3>SSLC</h3>
+                  <p class="timeline-institution">Government High School Khajuri</p>
+                </div>
+                <div class="toolbar-group">
+                  <span class="badge badge-accent">Completed: 2022</span>
+                  <span class="badge">Percentage: 92.32%</span>
+                </div>
+              </div>
+              <button type="button" class="timeline-details-toggle">View Coursework &amp; Details</button>
+              <div class="timeline-details">
+                <p><strong>Secondary School Leaving Certificate:</strong> Completed with 92.32% aggregate score.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="card resume-section" data-category="skills" data-roles="fullstack database programming">
+        <button type="button" class="accordion-header" aria-expanded="true">
+          <span class="accordion-title">Technical Skills</span>
+          <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="competency-list">
+            <div class="competency-item">
+              <h4>Programming</h4>
+              <div class="tag-cloud">
+                <span class="badge skill-pill" data-roles="programming database">Python</span>
+                <span class="badge skill-pill" data-roles="programming">Java</span>
+              </div>
+            </div>
+            <div class="competency-item">
+              <h4>Web &amp; Frontend</h4>
+              <div class="tag-cloud">
+                <span class="badge skill-pill" data-roles="fullstack">HTML</span>
+                <span class="badge skill-pill" data-roles="fullstack">CSS</span>
+                <span class="badge skill-pill" data-roles="fullstack">React.js</span>
+                <span class="badge skill-pill" data-roles="fullstack">Bootstrap / Tailwind CSS</span>
+              </div>
+            </div>
+            <div class="competency-item">
+              <h4>Backend &amp; Databases</h4>
+              <div class="tag-cloud">
+                <span class="badge skill-pill" data-roles="fullstack database">Python Flask</span>
+                <span class="badge skill-pill" data-roles="database fullstack">MySQL</span>
+                <span class="badge skill-pill" data-roles="database">SQL</span>
+              </div>
+            </div>
+            <div class="competency-item">
+              <h4>Core Concepts &amp; Tools</h4>
+              <div class="tag-cloud">
+                <span class="badge skill-pill" data-roles="programming">DSA</span>
+                <span class="badge skill-pill" data-roles="database">DBMS</span>
+                <span class="badge skill-pill" data-roles="programming fullstack">Problem Solving</span>
+                <span class="badge skill-pill" data-roles="fullstack database programming">VS Code</span>
+                <span class="badge skill-pill" data-roles="fullstack database programming">Git &amp; GitHub</span>
+                <span class="badge skill-pill" data-roles="fullstack">Cloudinary</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="card resume-section" data-category="projects" data-roles="fullstack database">
+        <button type="button" class="accordion-header" aria-expanded="true">
+          <span class="accordion-title">Projects</span>
+          <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="projects-grid">
+            <article class="card card-interactive project-card resume-item" data-project-id="music-streaming" data-roles="fullstack" tabindex="0" role="button" aria-label="View details for Music Streaming Application">
+              <div>
+                <div class="project-card-top">
+                  <span class="badge badge-accent">Full-Stack Web</span>
+                </div>
+                <h3>Music Streaming Application</h3>
+                <p>
+                  Developed a full-stack music streaming application that allows users to register, log in, search and play songs,
+                  and create and manage playlists. Includes responsive frontend development, backend API integration, database management,
+                  and cloud-based media storage.
+                </p>
+                <ul class="project-features-preview">
+                  <li>User registration, login, and playlist management</li>
+                  <li>Song search and audio playback</li>
+                  <li>Cloud-based media storage with Cloudinary</li>
+                </ul>
+              </div>
+              <div>
+                <div class="tag-cloud" style="margin-bottom: 0.75rem;">
+                  <span class="badge">HTML</span>
+                  <span class="badge">CSS</span>
+                  <span class="badge">React.js</span>
+                  <span class="badge">Cloudinary</span>
+                </div>
+                <div class="project-card-footer">
+                  <span>Inspect Project Details</span>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-interactive project-card resume-item" data-project-id="hostel-management" data-roles="fullstack database" tabindex="0" role="button" aria-label="View details for Smart Hostel Management System">
+              <div>
+                <div class="project-card-top">
+                  <span class="badge badge-accent">Database-Driven Web App</span>
+                </div>
+                <h3>Smart Hostel Management System</h3>
+                <p>
+                  Developed a database-driven hostel management system to automate student management, room allocation,
+                  fee payments, complaints, attendance, and visitor records. Uses DBMS concepts such as primary keys,
+                  foreign keys, normalization, triggers, and stored procedures.
+                </p>
+                <ul class="project-features-preview">
+                  <li>Automated room allocation, fees, attendance &amp; complaints</li>
+                  <li>Normalized MySQL schema with PK/FK constraints</li>
+                  <li>Triggers &amp; stored procedures for data integrity</li>
+                </ul>
+              </div>
+              <div>
+                <div class="tag-cloud" style="margin-bottom: 0.75rem;">
+                  <span class="badge">React.js</span>
+                  <span class="badge">Python Flask</span>
+                  <span class="badge">MySQL</span>
+                  <span class="badge">HTML &amp; CSS</span>
+                  <span class="badge">Bootstrap / Tailwind CSS</span>
+                </div>
+                <div class="project-card-footer">
+                  <span>Inspect Project Details</span>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section class="card resume-section" data-category="certifications" data-roles="programming database">
+        <button type="button" class="accordion-header" aria-expanded="true">
+          <span class="accordion-title">Certifications</span>
+          <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="cert-grid">
+            <article class="cert-card resume-item" data-roles="programming">
+              <h3>Python Programming Certificate</h3>
+              <p>Verified certification in Python programming fundamentals.</p>
+              <p style="margin-top: 0.4rem;"><span class="placeholder-value">[Issuing Organization / Date]</span></p>
+            </article>
+            <article class="cert-card resume-item" data-roles="programming">
+              <h3>Cisco Certified Network Associate Certificate</h3>
+              <p>Foundational networking concepts and routing/switching principles.</p>
+              <p style="margin-top: 0.4rem;"><span class="placeholder-value">[Issuing Organization / Date]</span></p>
+            </article>
+            <article class="cert-card resume-item" data-roles="database">
+              <h3>Google Cloud Data Analytics</h3>
+              <p>Cloud data analytics concepts and data processing workflows.</p>
+              <p style="margin-top: 0.4rem;"><span class="placeholder-value">[Issuing Organization / Date]</span></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div id="resume-empty-state" class="empty-state" role="status">
+        <h3>No Matching Results</h3>
+        <p>Try clearing your search query or switching the section category filter.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Gayatri Basavaraj &bull; Interactive Resume</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="biodata.html">Bio-data</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span id="modal-project-category" class="badge badge-accent" style="margin-bottom: 0.4rem;"></span>
+          <h2 id="modal-project-title" style="font-size: 1.35rem;"></h2>
+        </div>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close project details">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="modal-section-label">Problem Statement</div>
+          <p id="modal-project-problem"></p>
+        </div>
+        <div>
+          <div class="modal-section-label">Project Overview</div>
+          <p id="modal-project-overview"></p>
+        </div>
+        <div>
+          <div class="modal-section-label">Technologies Used</div>
+          <div id="modal-project-tech" class="tag-cloud"></div>
+        </div>
+        <div>
+          <div class="modal-section-label">Main Features</div>
+          <ul id="modal-project-features" class="modal-list"></ul>
+        </div>
+        <div>
+          <div class="modal-section-label">Implementation Details</div>
+          <ul id="modal-project-impl" class="modal-list"></ul>
+        </div>
+        <div id="modal-project-links-wrap" style="display: none;">
+          <div class="modal-section-label">Project Links</div>
+          <div id="modal-project-links" class="tag-cloud"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Command Palette -->
+  <div id="command-palette" class="cmd-overlay" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-dialog">
+      <div class="cmd-search-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command or search..." aria-label="Search commands">
+      </div>
+      <div id="cmd-list" class="cmd-list" role="listbox"></div>
+      <div class="cmd-footer">
+        <span>Use &uarr;&darr; to navigate, Enter to run</span>
+        <span>Esc to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
