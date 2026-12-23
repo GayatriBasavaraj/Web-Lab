@@ -766,6 +766,50 @@ button {
   font-size: 1rem;
 }
 
+.resume-header-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.resume-header-layout .page-header {
+  flex: 1;
+  min-width: 0;
+}
+
+.resume-photo-wrap {
+  flex-shrink: 0;
+  width: 128px;
+  height: 156px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  background: var(--surface-alt);
+}
+
+.resume-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.09);
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .resume-header-layout {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .resume-photo-wrap {
+    width: 112px;
+    height: 136px;
+  }
+}
+
 .resume-toolbar {
   display: flex;
   flex-direction: column;
