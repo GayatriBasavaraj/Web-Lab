@@ -5,10 +5,6 @@ declare(strict_types=1);
 ini_set('display_errors', '0');
 error_reporting(E_ALL);
 
-// Supabase project configuration (hackathon-registration)
-define('SUPABASE_URL', 'https://xiabdlrwsjihhcwkchak.supabase.co');
-define('SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_xYspo5nblGMuALgqoHrsyw_FiaYMjXt');
-
 // Accept only POST requests; redirect direct GET/other access to registration form
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     header('Location: /register.html');
@@ -33,104 +29,6 @@ function getPostString(string $key): string
 {
     $value = $_POST[$key] ?? '';
     return is_string($value) ? trim($value) : '';
-}
-
-/**
- * Generate a RFC 4122 compliant UUID v4.
- */
-function generateUuidV4(): string
-{
-    $data = random_bytes(16);
-    $data[6] = chr((ord($data[6]) & 0x0f) | 0x40);
-    $data[8] = chr((ord($data[8]) & 0x3f) | 0x80);
-    return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
-}
-
-/**
- * Insert one or more rows into a Supabase table via the PostgREST API.
- *
- * @param string $table   Target table name in public schema
- * @param array  $payload Single associative row or list of associative rows
- * @return array{ok: bool, status: int, error: string}
- */
-function supabaseInsert(string $table, array $payload): array
-{
-    $endpoint = rtrim(SUPABASE_URL, '/') . '/rest/v1/' . rawurlencode($table);
-    $body     = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-
-    if ($body === false) {
-        return ['ok' => false, 'status' => 0, 'error' => 'Failed to encode payload.'];
-    }
-
-    $headers = [
-        'apikey: ' . SUPABASE_PUBLISHABLE_KEY,
-        'Content-Type: application/json',
-        'Prefer: return=minimal',
-    ];
-
-    if (function_exists('curl_init')) {
-        $ch = curl_init($endpoint);
-        if ($ch === false) {
-            return ['ok' => false, 'status' => 0, 'error' => 'Failed to initialize HTTP client.'];
-        }
-
-        curl_setopt_array($ch, [
-            CURLOPT_POST           => true,
-            CURLOPT_POSTFIELDS     => $body,
-            CURLOPT_HTTPHEADER     => $headers,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT        => 15,
-            CURLOPT_CONNECTTIMEOUT => 10,
-        ]);
-
-        $response   = curl_exec($ch);
-        $httpStatus = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $curlError  = curl_error($ch);
-        curl_close($ch);
-
-        if ($response === false) {
-            return ['ok' => false, 'status' => 0, 'error' => 'Database connection error: ' . $curlError];
-        }
-
-        if ($httpStatus >= 200 && $httpStatus < 300) {
-            return ['ok' => true, 'status' => $httpStatus, 'error' => ''];
-        }
-
-        return ['ok' => false, 'status' => $httpStatus, 'error' => 'Database rejected the request (HTTP ' . $httpStatus . ').'];
-    }
-
-    // Fallback using PHP streams if cURL extension is not enabled
-    $context = stream_context_create([
-        'http' => [
-            'method'        => 'POST',
-            'header'        => implode("\r\n", $headers),
-            'content'       => $body,
-            'timeout'       => 15,
-            'ignore_errors' => true,
-        ],
-    ]);
-
-    $response = @file_get_contents($endpoint, false, $context);
-    $httpStatus = 0;
-
-    if (isset($http_response_header) && is_array($http_response_header)) {
-        foreach ($http_response_header as $headerLine) {
-            if (preg_match('/^HTTP\/\S+\s+(\d{3})/', $headerLine, $matches)) {
-                $httpStatus = (int) $matches[1];
-                break;
-            }
-        }
-    }
-
-    if ($response === false && $httpStatus === 0) {
-        return ['ok' => false, 'status' => 0, 'error' => 'Unable to reach database server.'];
-    }
-
-    if ($httpStatus >= 200 && $httpStatus < 300) {
-        return ['ok' => true, 'status' => $httpStatus, 'error' => ''];
-    }
-
-    return ['ok' => false, 'status' => $httpStatus, 'error' => 'Database rejected the request (HTTP ' . $httpStatus . ').'];
 }
 
 /**
@@ -327,8 +225,7 @@ if (!empty($errors)) {
     );
 }
 
-// Generate Registration ID, UUID, and Server Timestamp
-$teamId         = generateUuidV4();
+// Generate Registration ID and Server Timestamp
 $registrationId = 'HACK-2026-' . random_int(1000, 9999);
 $registeredAt   = date('d M Y, g:i A') . ' IST';
 
@@ -351,53 +248,6 @@ foreach ($teammates as $member) {
     ];
 }
 
-// Persist team record in Supabase
-$teamInsertResult = supabaseInsert('teams', [
-    'id'               => $teamId,
-    'registration_id'  => $registrationId,
-    'team_name'        => $teamName,
-    'college_name'     => $collegeName,
-    'hackathon_track'  => $hackathonTrack,
-    'github_url'       => $githubUrl,
-    'project_abstract' => $projectAbstract,
-    'leader_name'      => $leaderName,
-    'leader_email'     => $leaderEmail,
-    'leader_phone'     => $leaderPhone,
-    'total_members'    => $totalTeamMembers,
-]);
-
-if (!$teamInsertResult['ok']) {
-    renderErrorPage(
-        'Unable to Save Registration',
-        'We could not save your team registration to Supabase right now. Please try again.',
-        [$teamInsertResult['error']],
-        502
-    );
-}
-
-// Persist team members in Supabase
-$memberRows = [];
-foreach ($roster as $index => $person) {
-    $memberRows[] = [
-        'team_id'       => $teamId,
-        'member_number' => $index + 1,
-        'full_name'     => $person['name'],
-        'email'         => $person['email'],
-        'role'          => $person['role'],
-        'member_type'   => $person['type'],
-    ];
-}
-
-$membersInsertResult = supabaseInsert('team_members', $memberRows);
-
-if (!$membersInsertResult['ok']) {
-    renderErrorPage(
-        'Unable to Save Team Roster',
-        'Your team header was created, but we could not save the team roster to Supabase. Please try again.',
-        [$membersInsertResult['error']],
-        502
-    );
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
